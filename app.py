@@ -664,7 +664,12 @@ if uploaded_file is not None:
         if 'Production_Date' in df.columns and not df['Production_Date'].isna().all():
             min_date = df['Production_Date'].min().strftime('%Y-%m-%d')
             max_date = df['Production_Date'].max().strftime('%Y-%m-%d')
-            col_m3.metric("Date Range", f"{min_date} to {max_date}")
+            col_m3.markdown(
+                f'<div style="font-size:14px; margin-bottom:8px;">Date Range</div>'
+                f'<div style="font-size:20px; line-height:1.4; white-space:normal; overflow-wrap:anywhere;">'
+                f'{min_date} to {max_date}</div>',
+                unsafe_allow_html=True
+            )
         else:
             col_m3.metric("Date Range", "N/A")
             
